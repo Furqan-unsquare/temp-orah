@@ -18,7 +18,7 @@ npm start          # serve the production build
 |---|---|
 | `/` | Home: hero, services, selected work, about, contact CTA |
 | `/work` | All projects, grouped by discipline (`/work#branding`, `#uiux`, `#packaging`, `#editions`, `#social`) |
-| `/work/[slug]` | Project detail page, one per project, prerendered at build time |
+| `/work/[slug]` | Case-study page, one per project without an `href`, prerendered at build time |
 | `/contact` | Contact page and enquiry form |
 
 ## Change the content
@@ -26,15 +26,20 @@ npm start          # serve the production build
 **Everything is in [`src/content/site.ts`](src/content/site.ts)**: brand, nav, hero, services and
 their images, projects, about, contact and socials.
 
-- **Add a project:** add an entry to `projects`. Its tile, its `/work` listing and its detail page
-  are all created automatically. Put case-study images in `gallery` (16:9 works best). Lower
-  `placeholderSlides` as you add real images, until it reaches `0`.
+- **Add a project:** add an entry to `projects`. Its tile, its `/work` listing and its case-study
+  page are all created automatically. Put the case-study media in `public/work/<slug>/` and list
+  it in `gallery`, in order. Each 16:9 block can be a still image, a looping clip (`video`, an MP4
+  made from a GIF), a Vimeo video or a Heyzine flip-book. See `GalleryItem` in `site.ts`.
+- **Link a tile somewhere else:** give the project an `href` (as Velvet Oven, Aeronext and Nemee
+  have, pointing at their Instagram). The tile opens that link in a new tab and the project gets
+  no case-study page.
 - **Placeholders still to replace:**
   - The Velvet Oven, Aeronext and Nemee covers are generated placeholder artwork.
   - The Social Media service images are generated mockups (`services/social-*.png`).
   - The original template's projects, about photo/bio and social links are still in place.
   - The contact email is `hello@example.com`.
-- Images live in `src/assets/images/…`. Next resizes them and serves AVIF/WebP.
+- Images live in `src/assets/images/…` (tiles, hero, services) and `public/work/…` (case studies).
+  Next resizes both and serves AVIF/WebP.
 
 ## Settings (environment variables)
 
@@ -51,11 +56,14 @@ NEXT_PUBLIC_SITE_URL=https://orah.example
 
 ## Fonts
 
-- **Source Serif 4 SemiBold Display** (from `public/fonts/studio`) for all large headings.
-  To switch headings back to the template's Clash Display, change `--ff-heading` in
-  `src/app/globals.css`.
-- Clash Display and Switzer for small uppercase labels, buttons and nav. Inter for body text.
-- All fonts are self-hosted through `next/font/local`.
+- **Barinda** for headings (`--ff-heading`).
+- **Mallia** for the "As intended" wordmark (`--ff-script`).
+- **Proxima Nova** for body text and subtext (`--ff-body`). It is a paid font and no web files
+  are in the project yet, so **Figtree** (free, from the studio kit) stands in. To switch, add
+  licensed Proxima Nova `.woff2` files to `src/fonts` and point the `body` font in
+  `src/app/layout.tsx` at them.
+- All fonts are self-hosted through `next/font/local`, from `src/fonts` (originals in
+  `public/fonts/studio`).
 
 ## Where things are
 
@@ -71,7 +79,7 @@ src/
     services/     hover-to-swap discipline stage
     works/        ProjectTile (shared) + home "Selected Work" grid
     about/  contact/  footer/
-    ui/           SplitText, RollingText, PillButton, SocialIcon
+    ui/           SplitText, RollingText, PillButton, SocialIcon, LoopVideo
     fx/           RevealObserver, ScrollFX, ViewCursor: one listener each, re-armed on route change
   fonts/          self-hosted woff2 files
 ```

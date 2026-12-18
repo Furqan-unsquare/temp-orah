@@ -44,7 +44,7 @@
 }
 
 .detailHeading {
-  font: 600 20px/24px var(--ff-display);
+  font: 600 20px/24px var(--ff-body);
   text-transform: uppercase;
 }
 
@@ -68,28 +68,25 @@
   object-fit: cover;
 }
 
-.placeholder {
-  aspect-ratio: 16 / 9;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  background: var(--c-lavender);
-  color: var(--c-purple);
-  text-align: center;
-  border-top: 1px solid rgba(71, 58, 168, 0.12);
+/* Looping clips and embedded players fill their 16:9 slide */
+.media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
 }
 
-.phTitle {
-  font: 600 clamp(32px, 5vw, 72px) / 1 var(--ff-heading);
+/* Flip-books get breathing room so the page edges and controls stay visible */
+.flipbook {
+  background: #fff;
 }
-
-.phNote {
-  font: 600 13px/1 var(--ff-grotesk);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.7;
+.flipbook .media {
+  inset: 4% 6%;
+  width: 88%;
+  height: 92%;
 }
 
 .next {

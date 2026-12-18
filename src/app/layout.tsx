@@ -9,39 +9,33 @@ import { ViewCursor } from "@/components/fx/ViewCursor";
 import { PageTransitionSync } from "@/components/transition/PageTransition";
 import "./globals.css";
 
-/** Brand display face (from public/fonts/studio) — used for all large headings. */
-const serif = localFont({
-  variable: "--font-serif",
+/*
+ * Brand fonts (from the studio kit in public/fonts/studio):
+ *   Barinda → headings · Mallia → the "As intended" wordmark · Proxima Nova → body and subtext.
+ * Barinda and Mallia ship one weight each; the "100 900" range maps every
+ * requested weight to that file so browsers never fake a bold.
+ */
+const heading = localFont({
+  variable: "--font-heading",
   display: "swap",
-  src: [{ path: "../fonts/SourceSerif4-SemiBold-Display.woff2", weight: "600", style: "normal" }],
-  fallback: ["Georgia", "Times New Roman", "serif"],
+  src: [{ path: "../fonts/Barinda.woff2", weight: "100 900", style: "normal" }],
+  fallback: ["Arial Black", "Arial", "sans-serif"],
 });
 
-const clash = localFont({
-  variable: "--font-clash",
+const script = localFont({
+  variable: "--font-script",
   display: "swap",
-  src: [
-    { path: "../fonts/ClashDisplay-Medium.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/ClashDisplay-Semibold.woff2", weight: "600", style: "normal" },
-  ],
-  fallback: ["Arial", "sans-serif"],
+  src: [{ path: "../fonts/Mallia.woff2", weight: "100 900", style: "normal" }],
+  fallback: ["Brush Script MT", "cursive"],
 });
 
-const switzer = localFont({
-  variable: "--font-switzer",
+/** Proxima Nova is a paid font with no web files in this project yet. Figtree (free, from the
+ *  studio kit) stands in. To switch, add licensed Proxima Nova .woff2 files to src/fonts and
+ *  point `src` at them. */
+const body = localFont({
+  variable: "--font-body",
   display: "swap",
-  src: [
-    { path: "../fonts/Switzer-Medium.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/Switzer-Semibold.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/Switzer-Bold.woff2", weight: "700", style: "normal" },
-  ],
-  fallback: ["Arial", "sans-serif"],
-});
-
-const inter = localFont({
-  variable: "--font-inter",
-  display: "swap",
-  src: [{ path: "../fonts/Inter-Regular-latin.woff2", weight: "400", style: "normal" }],
+  src: [{ path: "../fonts/Figtree-Variable.woff2", weight: "300 900", style: "normal" }],
   fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
@@ -63,7 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${clash.variable} ${switzer.variable} ${inter.variable}`}
+      className={`${heading.variable} ${script.variable} ${body.variable}`}
       // Lets Next turn off CSS smooth-scrolling during route changes (instant jump to top)
       data-scroll-behavior="smooth"
       suppressHydrationWarning

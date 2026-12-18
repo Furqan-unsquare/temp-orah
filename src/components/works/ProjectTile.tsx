@@ -18,6 +18,29 @@ const SIZES: Record<TileSize, string> = {
 
 export function ProjectTile({ project, size, headingLevel = 3 }: { project: Project; size: TileSize; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
+  const site = project.href?.includes("instagram.com") ? "Instagram" : "the project site";
+
+  const content = (
+    <>
+      <div className={styles.media}>
+        <Image src={project.image} alt={`${project.title} project preview`} fill sizes={SIZES[size]} className={styles.img} />
+      </div>
+      <div className={styles.info}>
+        <Heading className={styles.title}>
+          {project.title}
+          {project.href && <span className="visually-hidden"> (opens {site} in a new tab)</span>}
+        </Heading>
+        <ul className={styles.tags} aria-label="Disciplines">
+          {project.tags.map((t) => (
+            <li key={t} className={styles.tag}>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+
   return (
     <li
       className={`${styles.tile} ${styles[size]}`}
@@ -25,21 +48,15 @@ export function ProjectTile({ project, size, headingLevel = 3 }: { project: Proj
       data-threshold="0.2"
       style={{ "--ar": RATIO[size] } as CSSProperties}
     >
-      <Link href={projectHref(project.slug)} className={styles.link}>
-        <div className={styles.media}>
-          <Image src={project.image} alt={`${project.title} project preview`} fill sizes={SIZES[size]} className={styles.img} />
-        </div>
-        <div className={styles.info}>
-          <Heading className={styles.title}>{project.title}</Heading>
-          <ul className={styles.tags} aria-label="Disciplines">
-            {project.tags.map((t) => (
-              <li key={t} className={styles.tag}>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Link>
+      {project.href ? (
+        <a href={project.href} target="_blank" rel="noopener noreferrer" className={styles.link} data-cursor-label={site === "Instagram" ? "Instagram ↗" : "Visit ↗"}>
+          {content}
+        </a>
+      ) : (
+        <Link href={projectHref(project)} className={styles.link}>
+          {content}
+        </Link>
+      )}
     </li>
   );
 }

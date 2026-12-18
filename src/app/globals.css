@@ -9,13 +9,10 @@
   --c-ink-soft: #212121;
   --c-bg: #fff;
 
-  --ff-display: var(--font-clash), "Clash Display Fallback", sans-serif;
-  --ff-grotesk: var(--font-switzer), "Switzer Fallback", sans-serif;
-  --ff-body: var(--font-inter), "Inter Fallback", system-ui, sans-serif;
-  --ff-serif: var(--font-serif), Georgia, "Times New Roman", serif;
-  /* All large headings use the brand serif. Point this at var(--ff-display)
-     to go back to the original Clash Display headings. */
-  --ff-heading: var(--ff-serif);
+  /* Brand fonts (loaded in app/layout.tsx) */
+  --ff-heading: var(--font-heading), "Arial Black", sans-serif; /* Barinda: headings */
+  --ff-script: var(--font-script), cursive; /* Mallia: the "As intended" wordmark */
+  --ff-body: var(--font-body), system-ui, sans-serif; /* Proxima Nova (Figtree stand-in): body and subtext */
 
   --gutter: 72px;
   --max: 1920px;
@@ -134,7 +131,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   border-radius: 999px;
   background: var(--c-purple);
   color: #fff;
-  font: 600 14px/1 var(--ff-display);
+  font: 600 14px/1 var(--ff-body);
   text-transform: uppercase;
   transition: top 0.2s;
 }

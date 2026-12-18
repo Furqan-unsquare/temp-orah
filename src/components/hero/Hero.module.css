@@ -59,11 +59,12 @@
   animation: logoGrow 1s var(--ease-intro) 1.6s both;
 }
 
+/* Mallia script, mixed case: "As intended" measures 8.29em, so 11.9cqw fills the
+   width. The tall line-height keeps the swashes inside the overflow clip. */
 .word {
   display: block;
-  font: 600 17.1cqw/1.05 var(--ff-heading);
+  font: 400 11.9cqw/1.6 var(--ff-script);
   letter-spacing: 0;
-  text-transform: uppercase;
   text-align: center;
   white-space: nowrap;
   color: var(--c-purple-deep);
@@ -99,7 +100,7 @@
   width: min(490px, 45%);
   min-height: 60px;
   translate: -50% 0;
-  font: 500 16px/1.2 var(--ff-display);
+  font: 500 16px/1.2 var(--ff-body);
   letter-spacing: 0.02em;
   text-align: center;
   text-transform: uppercase;
@@ -161,13 +162,12 @@
     gap: 36px;
   }
 
-  /* "INTENDED" spans the slideshow width (it measures 4.53em) */
+  /* "intended" spans the slideshow width (it measures 5.85em in Mallia) */
   .mWord {
     position: relative;
     z-index: 0;
     display: block;
-    font: 600 calc(var(--sw) / 4.53) / 1 var(--ff-heading);
-    text-transform: uppercase;
+    font: 400 calc(var(--sw) / 5.95) / 1.6 var(--ff-script);
     color: var(--c-purple-deep);
     white-space: nowrap;
     animation: closeGap var(--dur-spring-500-60) var(--ease-spring-500-60) 1.4s both;
@@ -202,7 +202,7 @@
     width: 43%;
     min-height: 0;
     font-size: 13px;
-    font-family: var(--ff-grotesk);
+    font-family: var(--ff-body);
   }
 }
 

@@ -6,12 +6,14 @@ import styles from "./ViewCursor.module.css";
 
 /**
  * White "VIEW" pill that trails the pointer over [data-cursor="view"] areas.
+ * A link can set its own pill text with data-cursor-label.
  * mix-blend-mode: difference makes it invert whatever is under it.
  * Only mounts its listeners on devices with a precise, hover-capable pointer.
  * Hides on click and on every route change so it never lingers across pages.
  */
 export function ViewCursor() {
   const ref = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
   const hideRef = useRef<() => void>(() => {});
   const pathname = usePathname();
 
@@ -21,7 +23,8 @@ export function ViewCursor() {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const pill = pillRef.current;
+    if (!el || !pill || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     let x = -100, y = -100, cx = -100, cy = -100;
     let visible = false;
@@ -47,7 +50,12 @@ export function ViewCursor() {
       if (e.pointerType !== "mouse") return;
       x = e.clientX;
       y = e.clientY;
-      const over = (e.target as Element | null)?.closest?.('[data-cursor="view"] a') != null;
+      const link = (e.target as Element | null)?.closest?.<HTMLElement>('[data-cursor="view"] a');
+      const over = link != null;
+      if (link) {
+        const label = link.dataset.cursorLabel ?? "View";
+        if (pill.dataset.label !== label) pill.dataset.label = label;
+      }
       if (over !== visible) {
         visible = over;
         if (over && el.dataset.state !== "on") {
@@ -79,7 +87,7 @@ export function ViewCursor() {
 
   return (
     <div ref={ref} className={styles.cursor} data-state="off" aria-hidden="true">
-      <span className={styles.pill}>View</span>
+      <span ref={pillRef} className={styles.pill} data-label="View" />
     </div>
   );
 }

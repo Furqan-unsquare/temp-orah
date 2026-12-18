@@ -14,7 +14,7 @@
   border-radius: 259px;
   background: #fff;
   color: #000;
-  font: 600 20px/24px var(--ff-display);
+  font: 600 20px/24px var(--ff-body);
   text-transform: uppercase;
   white-space: nowrap;
   translate: -50% -50%;
@@ -23,6 +23,11 @@
   transition:
     scale var(--dur-spring-500-60) var(--ease-spring-500-60),
     opacity 0.2s ease;
+}
+
+/* Text comes from data-label so the label can change without touching React's DOM */
+.pill::after {
+  content: attr(data-label);
 }
 
 .cursor[data-state="on"] .pill {

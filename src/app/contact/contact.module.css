@@ -29,7 +29,7 @@
 }
 
 .introHeading {
-  font: 600 20px/24px var(--ff-display);
+  font: 600 20px/24px var(--ff-body);
   text-transform: uppercase;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .label {
-  font: 600 20px/24px var(--ff-display);
+  font: 600 20px/24px var(--ff-body);
   text-transform: uppercase;
 }
 

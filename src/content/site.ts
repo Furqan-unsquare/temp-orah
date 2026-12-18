@@ -53,7 +53,6 @@ import sm4 from "@/assets/images/services/social-4.png";
 
 import hippo from "@/assets/images/projects/hippo.png";
 import lotus from "@/assets/images/projects/lotus.png";
-import sula from "@/assets/images/projects/sula.png";
 import bmc from "@/assets/images/projects/bmc.png";
 import securify from "@/assets/images/projects/securify.png";
 import jyoti from "@/assets/images/projects/jyoti.png";
@@ -164,6 +163,19 @@ export const services: { defaultIndex: number; items: Service[] } = {
 
 /* --------------------------------------------------------------- projects */
 
+/**
+ * One full-width 16:9 block on a case-study page. Files live in public/work/<slug>/.
+ * - a string is a still image, e.g. "/work/hippo-rebrand/01.jpg"
+ * - `video` is a short silent loop (an MP4 made from a GIF) with its first frame as `poster`
+ * - `vimeo` is a Vimeo video id, played with controls
+ * - `flipbook` is a Heyzine flip-book embed URL
+ */
+export type GalleryItem =
+  | string
+  | { video: string; poster: string }
+  | { vimeo: string; title: string }
+  | { flipbook: string; title: string };
+
 export type Project = {
   slug: string;
   title: string;
@@ -171,12 +183,13 @@ export type Project = {
   tags: string[];
   /** Cover image: used on the tiles and as the first case-study image. */
   image: StaticImageData;
-  /** Short blocks shown beside the title on the project page. */
-  details: { heading: string; text: string }[];
-  /** Extra full-width case-study images (16:9 works best). */
-  gallery: StaticImageData[];
-  /** Grey placeholder panels shown after the gallery until real images are added. */
-  placeholderSlides?: number;
+  /** Set this to send the tile straight to another site (e.g. the client's Instagram) in a new
+   *  tab. Such projects have no case-study page. */
+  href?: string;
+  /** Short blocks shown beside the title on the case-study page. */
+  details?: { heading: string; text: string }[];
+  /** Blocks shown after the cover on the case-study page, top to bottom. */
+  gallery?: GalleryItem[];
 };
 
 export const projects: Project[] = [
@@ -190,8 +203,38 @@ export const projects: Project[] = [
       { heading: "Smart snacking, made fun", text: "An identity designed to make healthy choices feel effortless" },
       { heading: "Branding · Motion design · Visual identity", text: "Created for consistency across motion, digital, and physical formats" },
     ],
-    gallery: [],
-    placeholderSlides: 3,
+    gallery: [
+      "/work/hippo-rebrand/01.jpg",
+      "/work/hippo-rebrand/02.jpg",
+      "/work/hippo-rebrand/03.jpg",
+      "/work/hippo-rebrand/04.jpg",
+      "/work/hippo-rebrand/05.jpg",
+      "/work/hippo-rebrand/06.jpg",
+      { video: "/work/hippo-rebrand/07.mp4", poster: "/work/hippo-rebrand/07-poster.jpg" },
+      "/work/hippo-rebrand/08.jpg",
+      "/work/hippo-rebrand/09.jpg",
+      "/work/hippo-rebrand/10.jpg",
+      "/work/hippo-rebrand/11.jpg",
+      "/work/hippo-rebrand/12.jpg",
+      { vimeo: "1160498329", title: "Hippo Bento Box" },
+      "/work/hippo-rebrand/14.jpg",
+      "/work/hippo-rebrand/15.jpg",
+      "/work/hippo-rebrand/16.jpg",
+      "/work/hippo-rebrand/17.jpg",
+      "/work/hippo-rebrand/18.jpg",
+      "/work/hippo-rebrand/19.jpg",
+      "/work/hippo-rebrand/20.jpg",
+      "/work/hippo-rebrand/21.jpg",
+      { video: "/work/hippo-rebrand/22.mp4", poster: "/work/hippo-rebrand/22-poster.jpg" },
+      "/work/hippo-rebrand/23.jpg",
+      "/work/hippo-rebrand/24.jpg",
+      { video: "/work/hippo-rebrand/25.mp4", poster: "/work/hippo-rebrand/25-poster.jpg" },
+      "/work/hippo-rebrand/26.jpg",
+      { vimeo: "1160500147", title: "Hippo Teaser" },
+      "/work/hippo-rebrand/28.jpg",
+      "/work/hippo-rebrand/29.jpg",
+      { flipbook: "https://heyzine.com/flip-book/e0adf0f383.html", title: "Hippo brand manual" },
+    ],
   },
   {
     slug: "lotus-rebrand",
@@ -199,22 +242,11 @@ export const projects: Project[] = [
     category: "branding",
     tags: ["Branding", "Logo", "Visual Identity"],
     image: lotus,
-    details: [{ heading: "Branding · Logo · Visual identity", text: "Crafted for a future-forward luxury automotive brand" }],
-    gallery: [],
-    placeholderSlides: 3,
-  },
-  {
-    slug: "sula-zinfandel",
-    title: "Sula Zinfandel",
-    category: "packaging",
-    tags: ["Packaging", "Label Design", "Materials"],
-    image: sula,
     details: [
-      { heading: "Crafted for the pour", text: "A packaging system rooted in craft, structure, and celebration" },
-      { heading: "Packaging · Label design · Materials", text: "Designed with usability, aesthetics, and brand identity in mind" },
+      { heading: "Heritage, made future", text: "Reframing Lotus’ philosophy of lightness for the electric age" },
+      { heading: "Branding · Logo · Visual identity", text: "Crafted for a future-forward luxury automotive brand" },
     ],
-    gallery: [],
-    placeholderSlides: 3,
+    gallery: [{ flipbook: "https://heyzine.com/flip-book/4f6237f07b.html", title: "Lotus rebrand book" }],
   },
   {
     slug: "bare-minimum-club",
@@ -226,8 +258,7 @@ export const projects: Project[] = [
       { heading: "Designed to do less", text: "A visual system rooted in comfort, calm, and quiet confidence" },
       { heading: "Branding · Mascot design · Visual identity", text: "Designed to feel effortless across apparel, packaging, and everyday touchpoints" },
     ],
-    gallery: [],
-    placeholderSlides: 3,
+    gallery: [{ flipbook: "https://heyzine.com/flip-book/69978f27f6.html", title: "Bare Minimum Club brand book" }],
   },
   {
     slug: "securify",
@@ -239,8 +270,34 @@ export const projects: Project[] = [
       { heading: "Designing digital security", text: "Where usability meets protection" },
       { heading: "UI/UX design · Interaction design · Research", text: "A secure password manager built for clarity, control, and confidence" },
     ],
-    gallery: [],
-    placeholderSlides: 3,
+    gallery: [
+      "/work/securify/01.jpg",
+      "/work/securify/02.jpg",
+      "/work/securify/03.jpg",
+      "/work/securify/04.jpg",
+      "/work/securify/05.jpg",
+      "/work/securify/06.jpg",
+      "/work/securify/07.jpg",
+      "/work/securify/08.jpg",
+      "/work/securify/09.jpg",
+      "/work/securify/10.jpg",
+      "/work/securify/11.jpg",
+      "/work/securify/12.jpg",
+      "/work/securify/13.png",
+      "/work/securify/14.jpg",
+      "/work/securify/15.jpg",
+      "/work/securify/16.jpg",
+      "/work/securify/17.jpg",
+      "/work/securify/18.png",
+      "/work/securify/19.jpg",
+      "/work/securify/20.jpg",
+      "/work/securify/21.png",
+      "/work/securify/22.jpg",
+      "/work/securify/23.jpg",
+      "/work/securify/24.jpg",
+      "/work/securify/25.jpg",
+      "/work/securify/26.jpg",
+    ],
   },
   {
     slug: "jyoti-global-plast",
@@ -252,8 +309,48 @@ export const projects: Project[] = [
       { heading: "Internal ERP system", text: "A centralized system for inventory, sales, and production" },
       { heading: "App design · UX/UI · System design", text: "Built for everyday operations" },
     ],
-    gallery: [],
-    placeholderSlides: 3,
+    gallery: [
+      "/work/jyoti-global-plast/01.jpg",
+      "/work/jyoti-global-plast/02.jpg",
+      "/work/jyoti-global-plast/03.png",
+      "/work/jyoti-global-plast/04.jpg",
+      "/work/jyoti-global-plast/05.jpg",
+      "/work/jyoti-global-plast/06.jpg",
+      "/work/jyoti-global-plast/07.jpg",
+      "/work/jyoti-global-plast/08.png",
+      { video: "/work/jyoti-global-plast/09.mp4", poster: "/work/jyoti-global-plast/09-poster.jpg" },
+      "/work/jyoti-global-plast/10.jpg",
+      "/work/jyoti-global-plast/11.jpg",
+      "/work/jyoti-global-plast/12.jpg",
+      "/work/jyoti-global-plast/13.jpg",
+      "/work/jyoti-global-plast/14.jpg",
+      "/work/jyoti-global-plast/15.jpg",
+      { video: "/work/jyoti-global-plast/16.mp4", poster: "/work/jyoti-global-plast/16-poster.jpg" },
+      "/work/jyoti-global-plast/17.png",
+      "/work/jyoti-global-plast/18.jpg",
+      "/work/jyoti-global-plast/19.jpg",
+      "/work/jyoti-global-plast/20.jpg",
+      "/work/jyoti-global-plast/21.jpg",
+      "/work/jyoti-global-plast/22.jpg",
+      "/work/jyoti-global-plast/23.jpg",
+      "/work/jyoti-global-plast/24.jpg",
+      "/work/jyoti-global-plast/25.jpg",
+      "/work/jyoti-global-plast/26.jpg",
+      "/work/jyoti-global-plast/27.jpg",
+      "/work/jyoti-global-plast/28.jpg",
+      "/work/jyoti-global-plast/29.jpg",
+      "/work/jyoti-global-plast/30.jpg",
+      "/work/jyoti-global-plast/31.jpg",
+      "/work/jyoti-global-plast/32.jpg",
+      "/work/jyoti-global-plast/33.jpg",
+      "/work/jyoti-global-plast/34.jpg",
+      "/work/jyoti-global-plast/35.jpg",
+      "/work/jyoti-global-plast/36.jpg",
+      "/work/jyoti-global-plast/37.jpg",
+      "/work/jyoti-global-plast/38.jpg",
+      "/work/jyoti-global-plast/39.jpg",
+      "/work/jyoti-global-plast/40.jpg",
+    ],
   },
   {
     slug: "velvet-oven",
@@ -261,12 +358,7 @@ export const projects: Project[] = [
     category: "social",
     tags: ["Social Media", "Branding", "Content"],
     image: velvetOven,
-    details: [
-      { heading: "Project headline", text: "A one-line summary of the brief goes here." },
-      { heading: "Social media · Branding · Content", text: "A one-line summary of the outcome goes here." },
-    ],
-    gallery: [],
-    placeholderSlides: 3,
+    href: "https://www.instagram.com/velvet_ovenn/",
   },
   {
     slug: "aeronext",
@@ -274,12 +366,7 @@ export const projects: Project[] = [
     category: "uiux",
     tags: ["UI/UX", "Branding", "Web"],
     image: aeronext,
-    details: [
-      { heading: "Project headline", text: "A one-line summary of the brief goes here." },
-      { heading: "UI/UX · Branding · Web", text: "A one-line summary of the outcome goes here." },
-    ],
-    gallery: [],
-    placeholderSlides: 3,
+    href: "https://www.instagram.com/1aeronext/",
   },
   {
     slug: "nemee",
@@ -287,17 +374,14 @@ export const projects: Project[] = [
     category: "branding",
     tags: ["Branding", "Packaging", "Visual Identity"],
     image: nemee,
-    details: [
-      { heading: "Project headline", text: "A one-line summary of the brief goes here." },
-      { heading: "Branding · Packaging · Visual identity", text: "A one-line summary of the outcome goes here." },
-    ],
-    gallery: [],
-    placeholderSlides: 3,
+    href: "https://www.instagram.com/nemee.beauty/",
   },
 ];
 
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
-export const projectHref = (slug: string) => `/work/${slug}`;
+/** Projects that have their own page under /work/<slug>. */
+export const caseStudies = projects.filter((p) => !p.href);
+export const getCaseStudy = (slug: string) => caseStudies.find((p) => p.slug === slug);
+export const projectHref = (p: Project) => p.href ?? `/work/${p.slug}`;
 
 /* ------------------------------------------------------------------ about */
 

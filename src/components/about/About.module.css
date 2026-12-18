@@ -62,7 +62,7 @@
   padding: 11px 23px;
   border: 1px solid #fff;
   border-radius: 100px;
-  font: 600 clamp(14px, 1.39vw, 20px) / 1.2 var(--ff-display);
+  font: 600 clamp(14px, 1.39vw, 20px) / 1.2 var(--ff-body);
   text-transform: uppercase;
   white-space: nowrap;
 }
