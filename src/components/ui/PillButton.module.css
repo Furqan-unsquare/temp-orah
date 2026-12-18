@@ -1,0 +1,58 @@
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 23px;
+  border: 1px solid var(--c-purple);
+  border-radius: 64px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--c-purple);
+  transition: color var(--dur-spring-350-40) var(--ease-spring-350-40);
+}
+
+/* Final geometry of the Framer "Filler" (186px tall, centred at 116% of the
+   button height); it simply slides up from below, so only transform animates. */
+.filler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(116.45% - 93px);
+  height: 186px;
+  border-radius: 30px;
+  background: var(--c-purple);
+  transform: translate3d(0, 94px, 0);
+  transition: transform var(--dur-spring-350-40) var(--ease-spring-350-40);
+  z-index: -1;
+}
+
+.label {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 12px;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .pill:hover {
+    color: #fff;
+  }
+  .pill:hover .filler {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pill:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.pill:focus-visible {
+  color: #fff;
+}
+.pill:focus-visible .filler {
+  transform: translate3d(0, 0, 0);
+}

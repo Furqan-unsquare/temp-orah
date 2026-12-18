@@ -1,0 +1,45 @@
+.section {
+  position: relative;
+  z-index: 2;
+  padding-top: 60px;
+  padding-bottom: 22px;
+  scroll-margin-top: 40px;
+}
+
+.heading {
+  font: 600 80px/0.95 var(--ff-heading);
+  letter-spacing: -0.02em;
+  color: var(--c-purple);
+}
+
+/* Two columns at 400 : 848 (of 1296, 48px gap), alternating per row */
+.grid {
+  --gap: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gap);
+  margin-top: 48px;
+}
+
+@media (max-width: 1199px) {
+  .heading {
+    font-size: 64px;
+  }
+  .grid {
+    --gap: 32px;
+  }
+}
+
+@media (max-width: 809px) {
+  .section {
+    padding-top: 0;
+  }
+  .heading {
+    font-size: 50px;
+  }
+  .grid {
+    margin-top: 40px;
+    gap: 48px;
+  }
+}

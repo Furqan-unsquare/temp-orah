@@ -1,0 +1,128 @@
+.header {
+  --enter-delay: 0.25s;
+  position: fixed;
+  top: 5px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 46px;
+}
+
+/* Home page: wait for the hero intro to finish */
+:global(html:has([data-intro="home"])) .header {
+  --enter-delay: 2.1s;
+}
+
+/* Shown with visibility, not opacity: an opacity animation would make this a
+   "backdrop root" and the SVG backdrop-filter would have nothing to refract. */
+.glass {
+  position: absolute;
+  inset: 0;
+  animation: glassIn 0s linear var(--enter-delay) both;
+}
+
+.inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  height: 100%;
+  padding: 0 48px;
+  font: 700 13px/1.2 var(--ff-grotesk);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--c-purple);
+  animation: dropIn var(--dur-spring-180-40) var(--ease-spring-180-40) var(--enter-delay) both;
+}
+
+.brand {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 34px;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.link,
+.brand {
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) {
+  .link:hover,
+  .brand:hover {
+    opacity: 0.6;
+  }
+}
+
+.year {
+  justify-self: end;
+  white-space: nowrap;
+}
+.year sup {
+  font-size: 0.55em;
+  vertical-align: 0.6em;
+  line-height: 0;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glassIn {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 1199px) {
+  .inner {
+    padding: 0 32px;
+  }
+}
+
+@media (max-width: 809px) {
+  :global(html:has([data-intro="home"])) .header {
+    --enter-delay: 1.4s;
+  }
+  .header {
+    top: 6px;
+    height: 40px;
+  }
+  .inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 16px;
+  }
+  .logo {
+    height: 28px;
+  }
+  .nav {
+    gap: 20px;
+  }
+  .year {
+    display: none;
+  }
+}

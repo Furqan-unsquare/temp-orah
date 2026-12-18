@@ -1,0 +1,37 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+.pill {
+  display: block;
+  padding: 8px 19px;
+  border-radius: 259px;
+  background: #fff;
+  color: #000;
+  font: 600 20px/24px var(--ff-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  translate: -50% -50%;
+  scale: 0;
+  opacity: 0;
+  transition:
+    scale var(--dur-spring-500-60) var(--ease-spring-500-60),
+    opacity 0.2s ease;
+}
+
+.cursor[data-state="on"] .pill {
+  scale: 1;
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

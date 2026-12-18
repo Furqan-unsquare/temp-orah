@@ -1,0 +1,144 @@
+.page {
+  position: relative;
+  z-index: 2;
+  padding-top: 111px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid #000;
+  border-radius: 100px;
+  font: 400 12px/1 var(--ff-body);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .back:hover {
+    background: #000;
+    color: #fff;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 485px);
+  gap: 40px;
+  margin-top: 136px;
+  padding-left: 20px;
+}
+
+.title {
+  font: 600 clamp(40px, 3.6vw, 56px) / 1.05 var(--ff-heading);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.detailHeading {
+  font: 600 20px/24px var(--ff-display);
+  text-transform: uppercase;
+}
+
+.detailText {
+  margin-top: 4px;
+  font: 400 14px/20px var(--ff-body);
+}
+
+/* Full-bleed 16:9 case-study images, stacked with no gaps (as in the original) */
+.gallery {
+  margin-top: 80px;
+}
+
+.slide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #f1f0f5;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.placeholder {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--c-lavender);
+  color: var(--c-purple);
+  text-align: center;
+  border-top: 1px solid rgba(71, 58, 168, 0.12);
+}
+
+.phTitle {
+  font: 600 clamp(32px, 5vw, 72px) / 1 var(--ff-heading);
+}
+
+.phNote {
+  font: 600 13px/1 var(--ff-grotesk);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 120px;
+  padding-bottom: 60px;
+  text-align: center;
+}
+
+.nextLabel {
+  font: 400 12px/16px var(--ff-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nextLink {
+  font: 600 clamp(40px, 6vw, 88px) / 1 var(--ff-heading);
+  color: var(--c-purple);
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) {
+  .nextLink:hover {
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 809px) {
+  .page {
+    padding-top: 80px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 48px;
+    padding-left: 0;
+  }
+  .detailHeading {
+    font-size: 17px;
+    line-height: 22px;
+  }
+  .gallery {
+    margin-top: 48px;
+  }
+  .next {
+    padding-top: 80px;
+    padding-bottom: 40px;
+  }
+}

@@ -1,0 +1,93 @@
+.section {
+  position: relative;
+  z-index: 2;
+  padding-block: 53px;
+}
+
+/* Stage keeps the 1296×869 proportions of the original; everything inside is
+   positioned in % and sized in container-query units, so it scales cleanly. */
+.stage {
+  position: relative;
+  aspect-ratio: 1296 / 869;
+  container-type: inline-size;
+}
+
+/* Word stack is vertically centred whatever the number of disciplines
+   (100px rows + 24px gaps on the 869px-tall desktop stage). */
+.words {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.852cqw;
+  transform: translateY(-50%);
+}
+
+.word {
+  display: block;
+  font: 600 9.259cqw/0.8333 var(--ff-heading);
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--c-lavender);
+  transition: color 0.6s var(--ease-swap);
+}
+
+.word[data-active] {
+  color: var(--c-purple-deep);
+}
+
+.shots {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.shot {
+  position: absolute;
+  border-radius: 8px;
+  overflow: hidden;
+  transition:
+    left 0.6s var(--ease-swap),
+    top 0.6s var(--ease-swap),
+    width 0.6s var(--ease-swap),
+    height 0.6s var(--ease-swap);
+}
+
+.img {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.img[data-active] {
+  opacity: 1;
+}
+
+@media (max-width: 809px) {
+  .section {
+    padding-block: 0 70px;
+  }
+  .stage {
+    aspect-ratio: auto;
+    container-type: normal;
+  }
+  .words {
+    position: static;
+    align-items: flex-start;
+    gap: 8px;
+    transform: none;
+  }
+  .word {
+    font-size: clamp(36px, 12vw, 56px);
+    line-height: 1.5;
+    text-align: left;
+  }
+  .shots {
+    display: none;
+  }
+}

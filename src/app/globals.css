@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+:root {
+  --c-purple: #473aa8;
+  --c-purple-deep: #4d30aa;
+  --c-lavender: #eceaf6;
+  --c-ink: #000;
+  --c-ink-soft: #212121;
+  --c-bg: #fff;
+
+  --ff-display: var(--font-clash), "Clash Display Fallback", sans-serif;
+  --ff-grotesk: var(--font-switzer), "Switzer Fallback", sans-serif;
+  --ff-body: var(--font-inter), "Inter Fallback", system-ui, sans-serif;
+  --ff-serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  /* All large headings use the brand serif. Point this at var(--ff-display)
+     to go back to the original Clash Display headings. */
+  --ff-heading: var(--ff-serif);
+
+  --gutter: 72px;
+  --max: 1920px;
+
+  /* Tween easings lifted from the original Framer build */
+  --ease-intro: cubic-bezier(0.84, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-roll: cubic-bezier(0.82, 0.08, 0.29, 1);
+  --ease-swap: cubic-bezier(0.75, 0.05, 0, 1.03);
+
+  /* Spring easings: safe cubic-bezier fallbacks, upgraded to exact springs below */
+  --ease-spring-200-40: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-spring-180-40: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-spring-138-37: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-spring-150-60: cubic-bezier(0.15, 0.8, 0.25, 1);
+  --ease-spring-350-40: cubic-bezier(0.25, 0.7, 0.25, 1);
+  --ease-spring-350-60: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-spring-500-60: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-spring-464-100: cubic-bezier(0.15, 0.8, 0.25, 1);
+  --ease-bounce-20-400: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --ease-bounce-0-600: cubic-bezier(0.25, 0.7, 0.3, 1);
+  --ease-bounce-0-400: cubic-bezier(0.25, 0.7, 0.3, 1);
+
+  --dur-spring-200-40: 1146ms;
+  --dur-spring-180-40: 1293ms;
+  --dur-spring-138-37: 1581ms;
+  --dur-spring-150-60: 2508ms;
+  --dur-spring-350-40: 559ms;
+  --dur-spring-350-60: 1016ms;
+  --dur-spring-500-60: 676ms;
+  --dur-spring-464-100: 1347ms;
+  --dur-bounce-20-400: 416ms;
+  --dur-bounce-0-600: 580ms;
+  --dur-bounce-0-400: 409ms;
+}
+
+/* Exact spring curves (generated from the Framer spring params) */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring-200-40: linear(0, 0.0858, 0.2296, 0.3672, 0.4847, 0.5817, 0.6587, 0.7233, 0.7757, 0.8182, 0.8526, 0.8798, 0.9026, 0.9211, 0.936, 0.9481, 0.9577, 0.9657, 0.9722, 0.9775, 0.9817, 0.9852, 0.9879, 0.9902, 0.9921, 0.9936, 0.9948, 0.9958, 0.9966, 0.9972, 0.9977, 0.9982, 1);
+    --ease-spring-180-40: linear(0, 0.0945, 0.2411, 0.3802, 0.4944, 0.5903, 0.6665, 0.7286, 0.7802, 0.8211, 0.8552, 0.8821, 0.9041, 0.9223, 0.9368, 0.9488, 0.9584, 0.9661, 0.9726, 0.9777, 0.9819, 0.9853, 0.988, 0.9903, 0.9921, 0.9936, 0.9948, 0.9958, 0.9966, 0.9972, 0.9977, 0.9982, 1);
+    --ease-spring-138-37: linear(0, 0.1015, 0.2522, 0.3905, 0.5032, 0.5972, 0.672, 0.733, 0.7835, 0.8238, 0.8571, 0.8837, 0.9053, 0.9232, 0.9375, 0.9493, 0.9587, 0.9664, 0.9728, 0.9778, 0.982, 0.9854, 0.9881, 0.9903, 0.9921, 0.9936, 0.9948, 0.9958, 0.9966, 0.9972, 0.9977, 0.9982, 1);
+    --ease-spring-150-60: linear(0, 0.1504, 0.3065, 0.4357, 0.5397, 0.6245, 0.6944, 0.7507, 0.7966, 0.8345, 0.865, 0.8902, 0.9104, 0.9269, 0.9405, 0.9515, 0.9604, 0.9678, 0.9737, 0.9786, 0.9826, 0.9858, 0.9884, 0.9906, 0.9923, 0.9937, 0.9949, 0.9958, 0.9966, 0.9972, 0.9977, 0.9982, 1);
+    --ease-spring-350-40: linear(0, 0.0478, 0.1417, 0.2586, 0.3686, 0.4758, 0.5649, 0.6456, 0.7097, 0.766, 0.8097, 0.8474, 0.8764, 0.9012, 0.9202, 0.9363, 0.9486, 0.9585, 0.967, 0.9734, 0.9788, 0.9829, 0.9864, 0.989, 0.9913, 0.993, 0.9944, 0.9955, 0.9964, 0.9971, 0.9977, 0.9981, 1);
+    --ease-spring-350-60: linear(0, 0.105, 0.2594, 0.3965, 0.5065, 0.5994, 0.6748, 0.7361, 0.7844, 0.825, 0.8579, 0.8847, 0.9058, 0.9235, 0.9379, 0.9496, 0.9588, 0.9666, 0.9729, 0.978, 0.982, 0.9854, 0.9882, 0.9904, 0.9921, 0.9936, 0.9948, 0.9958, 0.9966, 0.9972, 0.9977, 0.9982, 1);
+    --ease-spring-500-60: linear(0, 0.0846, 0.2219, 0.3566, 0.4737, 0.5714, 0.6516, 0.717, 0.7702, 0.8153, 0.85, 0.8782, 0.9011, 0.9197, 0.9348, 0.9471, 0.9571, 0.9655, 0.972, 0.9772, 0.9815, 0.985, 0.9878, 0.9901, 0.992, 0.9936, 0.9948, 0.9957, 0.9965, 0.9972, 0.9977, 0.9982, 1);
+    --ease-spring-464-100: linear(0, 0.1502, 0.3067, 0.4348, 0.5393, 0.6244, 0.6938, 0.7504, 0.7965, 0.8341, 0.8648, 0.8903, 0.9106, 0.9271, 0.9406, 0.9516, 0.9605, 0.9678, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9923, 0.9938, 0.9949, 0.9958, 0.9966, 0.9972, 0.9978, 0.9982, 1);
+    --ease-bounce-20-400: linear(0, 0.042, 0.1295, 0.2315, 0.3502, 0.4669, 0.5748, 0.6704, 0.7519, 0.8194, 0.8737, 0.9161, 0.9484, 0.9721, 0.9889, 1.0002, 1.0074, 1.0115, 1.0133, 1.0136, 1.013, 1.0117, 1.0102, 1.0085, 1.007, 1.0055, 1.0043, 1.0032, 1.0023, 1.0016, 1.001, 1.0006, 1);
+    --ease-bounce-0-600: linear(0, 0.0374, 0.1155, 0.2124, 0.3142, 0.4128, 0.5037, 0.5849, 0.6557, 0.7195, 0.7704, 0.813, 0.8483, 0.8774, 0.9013, 0.9207, 0.9365, 0.9498, 0.96, 0.9681, 0.9747, 0.9799, 0.984, 0.9874, 0.99, 0.9922, 0.9938, 0.9951, 0.9962, 0.997, 0.9976, 0.9981, 1);
+    --ease-bounce-0-400: linear(0, 0.0402, 0.1276, 0.2344, 0.3445, 0.4412, 0.5362, 0.6193, 0.6902, 0.7498, 0.7956, 0.8367, 0.87, 0.897, 0.9171, 0.9346, 0.9486, 0.9597, 0.9684, 0.9748, 0.9803, 0.9847, 0.9881, 0.9905, 0.9926, 0.9943, 0.9956, 0.9966, 0.9973, 0.9979, 0.9984, 0.9987, 1);
+  }
+}
+
+@media (max-width: 1199px) {
+  :root { --gutter: 40px; }
+}
+@media (max-width: 809px) {
+  :root { --gutter: 20px; }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--ff-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--c-purple);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px; top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--c-purple);
+  color: #fff;
+  font: 600 14px/1 var(--ff-display);
+  text-transform: uppercase;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 12px; }
+
+.page-x {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   Reveal system — one IntersectionObserver toggles [data-inview].
+   Hidden states only apply once JS is confirmed (html.js), so no-JS
+   visitors and crawlers always see content.
+   ========================================================================== */
+[data-reveal="up"] {
+  transition:
+    opacity var(--dur-spring-180-40) var(--ease-spring-180-40),
+    transform var(--dur-spring-180-40) var(--ease-spring-180-40);
+}
+[data-reveal="tile"] {
+  transition:
+    opacity var(--dur-spring-138-37) var(--ease-spring-138-37),
+    transform var(--dur-spring-138-37) var(--ease-spring-138-37);
+}
+[data-reveal="from-left"] {
+  transition: transform var(--dur-spring-200-40) var(--ease-spring-200-40);
+}
+[data-reveal="from-right"] {
+  transition:
+    opacity 1s var(--ease-out-expo),
+    transform 1s var(--ease-out-expo);
+}
+
+html.js [data-reveal="up"]:not([data-inview]),
+html.js [data-reveal="tile"]:not([data-inview]) {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+}
+html.js [data-reveal="from-left"]:not([data-inview]) {
+  transform: translate3d(-60px, 0, 0);
+}
+html.js [data-reveal="from-right"]:not([data-inview]) {
+  opacity: 0;
+  transform: translate3d(30px, 0, 0);
+}
+
+/* Split-text reveal: each token rises 10px and fades in, staggered 0.1s */
+.split .tok {
+  display: inline-block;
+  transition:
+    opacity var(--dur-bounce-0-600) var(--ease-bounce-0-600),
+    transform var(--dur-bounce-0-600) var(--ease-bounce-0-600);
+  transition-delay: calc(var(--start, 0s) + var(--i, 0) * 0.1s);
+}
+.split .word { display: inline-block; white-space: nowrap; }
+html.js .split:not([data-inview]) .tok {
+  opacity: 0.001;
+  transform: translate3d(0, 10px, 0);
+}
+
+/* ==========================================================================
+   Rolling text — letters slide up one line; the copy below is a text-shadow
+   ========================================================================== */
+.roll {
+  --lh: 1.2em;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: var(--lh);
+  height: var(--lh);
+  vertical-align: top;
+  white-space: pre;
+}
+.roll > span {
+  display: block;
+  text-shadow: 0 var(--lh) 0 currentColor;
+  backface-visibility: hidden;
+  transition: transform 0.4s var(--ease-roll);
+  transition-delay: calc(var(--i, 0) * var(--step, 0.02s));
+}
+.roll-host:hover .roll > span,
+.roll-host:focus-visible .roll > span {
+  transform: translate3d(0, calc(var(--lh) * -1), 0);
+}
+
+/* ==========================================================================
+   Page transition — the original site's Framer "wipe": the new page is
+   revealed over the old one by a 45° gradient mask (bottom-left → top-right)
+   with a 30% feathered edge, 0.8s, ease [.27, 0, .51, 1].
+   Started by TransitionLink via the View Transitions API.
+   ========================================================================== */
+@property --page-wipe {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes page-wipe {
+  from { --page-wipe: 0; }
+  to { --page-wipe: 1; }
+}
+
+/* Clicks pass through to the live page while the transition runs */
+::view-transition {
+  pointer-events: none;
+}
+
+html[data-page-transition="wipe"]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-page-transition="wipe"]::view-transition-new(root) {
+  animation: page-wipe 0.8s cubic-bezier(0.27, 0, 0.51, 1) both;
+  -webkit-mask-image: linear-gradient(
+    45deg,
+    #000 calc(-30% + 130% * var(--page-wipe)),
+    transparent calc(130% * var(--page-wipe))
+  );
+  mask-image: linear-gradient(
+    45deg,
+    #000 calc(-30% + 130% * var(--page-wipe)),
+    transparent calc(130% * var(--page-wipe))
+  );
+}
+
+/* ==========================================================================
+   Reduced motion: show final states, no movement
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  html.js [data-reveal]:not([data-inview]),
+  html.js .split:not([data-inview]) .tok {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

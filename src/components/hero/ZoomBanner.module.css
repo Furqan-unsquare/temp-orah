@@ -1,0 +1,33 @@
+.wrap {
+  position: relative;
+  z-index: 1;
+  animation: bannerIn var(--dur-spring-200-40) var(--ease-spring-200-40) 0.8s both;
+}
+
+.clip {
+  position: relative;
+  aspect-ratio: 1296 / 610;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f9c6e1;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.25 - 0.25 * var(--p, 0)));
+  will-change: transform;
+}
+
+@keyframes bannerIn {
+  from { transform: perspective(1200px) translate3d(0, 160px, 0); }
+  to { transform: perspective(1200px) translate3d(0, 0, 0); }
+}
+
+@media (max-width: 809px) {
+  .clip {
+    aspect-ratio: 350 / 300;
+  }
+}

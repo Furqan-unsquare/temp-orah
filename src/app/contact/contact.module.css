@@ -1,0 +1,173 @@
+.page {
+  position: relative;
+  z-index: 2;
+  padding-top: 111px;
+  padding-bottom: 160px;
+}
+
+/* --------------------------------------------------------------- title */
+.title {
+  font: 600 clamp(56px, 14.5vw, 210px) / 0.9 var(--ff-heading);
+  letter-spacing: -0.02em;
+  color: var(--c-purple);
+}
+
+.line {
+  display: block;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.intro {
+  width: min(416px, 40%);
+  padding-bottom: 0.4em;
+}
+
+.introHeading {
+  font: 600 20px/24px var(--ff-display);
+  text-transform: uppercase;
+}
+
+.introText {
+  margin-top: 20px;
+  font: 400 14px/20px var(--ff-body);
+  color: #999;
+}
+
+/* ---------------------------------------------------------------- form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  margin-top: 140px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px 72px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  font: 600 20px/24px var(--ff-display);
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 0 14px;
+  border: 0;
+  border-bottom: 1px solid #000;
+  border-radius: 0;
+  background: transparent;
+  font: 400 16px/1.4 var(--ff-body);
+  color: #000;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input::placeholder {
+  color: #8a8a8a;
+}
+
+.input:focus-visible {
+  border-bottom-color: var(--c-purple);
+  box-shadow: 0 1px 0 0 var(--c-purple);
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+}
+.selectWrap::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid #000;
+  border-bottom: 1.5px solid #000;
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 28px;
+}
+/* Grey "Select services" until a real option is picked */
+.select:has(option[value=""]:checked) {
+  color: #8a8a8a;
+}
+.select option {
+  color: #000;
+}
+
+.textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.submit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.status {
+  min-height: 20px;
+  font: 400 14px/20px var(--ff-body);
+  text-align: center;
+  color: var(--c-purple);
+}
+
+@media (max-width: 809px) {
+  .page {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .intro {
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .form {
+    gap: 44px;
+    margin-top: 64px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .label {
+    font-size: 17px;
+    line-height: 22px;
+  }
+}

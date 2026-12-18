@@ -1,0 +1,26 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  contain: strict;
+}
+
+.item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 245px;
+  height: 170px;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 809px) {
+  .layer {
+    display: none;
+  }
+}

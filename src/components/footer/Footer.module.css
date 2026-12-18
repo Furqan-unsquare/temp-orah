@@ -1,0 +1,91 @@
+.footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 747px;
+  padding-bottom: 72px;
+  overflow: hidden;
+}
+
+/* Sphere rises 200px → 0 as the footer scrolls in */
+.bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -61px;
+  height: 100%;
+  z-index: 0;
+}
+.bgInner {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, calc((1 - var(--p, 0)) * 200px), 0);
+  will-change: transform;
+}
+.bgImg {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.socials {
+  display: flex;
+  gap: 28px;
+}
+
+.back {
+  font: 600 20px/24px var(--ff-display);
+  text-transform: uppercase;
+  color: #000;
+}
+
+/* 44px hit area around a 24px glyph */
+.social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px;
+  color: #000;
+  transition:
+    color 0.25s ease,
+    transform var(--dur-bounce-20-400) var(--ease-bounce-20-400);
+}
+
+@media (hover: hover) {
+  .social:hover {
+    color: var(--c-purple);
+    transform: translateY(-3px);
+  }
+}
+
+/* Phones: links sit above the sphere so black text never lands on dark purple */
+@media (max-width: 809px) {
+  .footer {
+    justify-content: flex-start;
+    height: 420px;
+    padding-top: 56px;
+    padding-bottom: 0;
+  }
+  .bg {
+    bottom: -3px;
+    height: 290px;
+  }
+  .bgInner {
+    transform: translate3d(0, calc((1 - var(--p, 0)) * 80px), 0);
+  }
+  .bottom {
+    flex-direction: column;
+    gap: 24px;
+  }
+}

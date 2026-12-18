@@ -1,0 +1,14 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.img {
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.img[data-active] {
+  visibility: visible;
+}
